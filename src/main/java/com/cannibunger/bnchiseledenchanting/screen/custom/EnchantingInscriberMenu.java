@@ -185,14 +185,15 @@ public class EnchantingInscriberMenu extends AbstractContainerMenu {
     // handler for clicking on enchantment buttons
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        EnchantingInscriberBlockEntity.EnchantmentOption option = options.get(id);   // enchant list
-        ItemStack target = inputContainer.getItem(0);                           // item in slot
-        int xpCost = calculateXpCost(option.level());                               // calculate cost
-
         // check if id is in bounds
         if (id < 0 || id >= options.size()) {
             return false;
         }
+
+        EnchantingInscriberBlockEntity.EnchantmentOption option = options.get(id);   // enchant list
+        ItemStack target = inputContainer.getItem(0);                           // item in slot
+        int xpCost = calculateXpCost(option.level());                               // calculate cost
+
         // check if no item
         if (target.isEmpty()) {
             return false;

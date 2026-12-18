@@ -184,6 +184,7 @@ public class EnchantingInscriberScreen extends AbstractContainerScreen<Enchantin
     // check every tick whether the contents have changed and update buttons
     private ItemStack lastKnownTarget = ItemStack.EMPTY;
     private final ItemStack[] lastKnownIngredients = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
+    private int lastLevel = -1; // for checking for level change
     @Override
     protected void containerTick() {
         super.containerTick();
@@ -191,6 +192,13 @@ public class EnchantingInscriberScreen extends AbstractContainerScreen<Enchantin
         this.tickBook();
 
         boolean changed = false;
+
+        // check if xp lvel changes
+        int level = minecraft.player.experienceLevel;
+        if (level != lastLevel) {
+            lastLevel = level;
+            changed = true;
+        }
 
         // check if enchanted changes
         ItemStack currentTarget = menu.slots.get(0).getItem();
