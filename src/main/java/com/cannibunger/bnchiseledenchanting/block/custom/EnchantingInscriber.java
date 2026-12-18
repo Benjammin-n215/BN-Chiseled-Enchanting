@@ -95,7 +95,7 @@ public class EnchantingInscriber extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
-    // ???
+    // ???, taken from enchanting table
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new EnchantingInscriberBlockEntity(pos, state);
